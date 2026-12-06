@@ -29,13 +29,14 @@ function passwordScreen(){
  const name=registering?'<label>Tên hiển thị<input name="name" required maxlength="60" autocomplete="name"></label>':'';
  const repeat=registering?'<label>Nhập lại mật khẩu<input name="repeat" type="password" required autocomplete="new-password"></label>':'';
  const title=registering?'Đăng ký':'Đăng nhập';
- $('#main').innerHTML='<div class="authLayout"><aside class="authPhoto"><img src="hero.jpg" alt="Sinh viên cùng làm bài tập lớn"><h2>Tìm đồng đội cho bài tập lớn.</h2></aside><div class="authForm">'+heading('TeamMatch',title,registering?'Tạo tài khoản sinh viên để tìm nhóm học tập.':'Nhập mã sinh viên và mật khẩu để vào không gian học tập.')+'<section class="panel" style="max-width:460px">'+form('password',name+'<label>Mã sinh viên<input required name="code" minlength="2" maxlength="24" autocomplete="username"></label><label>Mật khẩu<input required type="password" name="password" minlength="8" maxlength="128" autocomplete="'+(registering?'new-password':'current-password')+'"></label>'+repeat,title)+'<div class="actions">'+btn(registering?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Đăng ký','switchAuth')+'</div></section></div></div>';
+ $('#main').innerHTML='<div class="authLayout"><aside class="authPhoto"><img src="'+(pagesSite?'./dist/hero.jpg':'hero.jpg')+'" alt="Sinh viên cùng làm bài tập lớn"><h2>Tìm đồng đội cho bài tập lớn.</h2></aside><div class="authForm">'+heading('TeamMatch',title,pagesSite?'Tài khoản demo được lưu trên trình duyệt này. Hãy dùng mã và mật khẩu dành riêng cho demo.':registering?'Tạo tài khoản sinh viên để tìm nhóm học tập.':'Nhập mã sinh viên và mật khẩu để vào không gian học tập.')+'<section class="panel" style="max-width:460px">'+form('password',name+'<label>Mã sinh viên<input required name="code" minlength="2" maxlength="24" autocomplete="username"></label><label>Mật khẩu<input required type="password" name="password" minlength="8" maxlength="128" autocomplete="'+(registering?'new-password':'current-password')+'"></label>'+repeat,title)+'<div class="actions">'+btn(registering?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Đăng ký','switchAuth')+'</div></section></div></div>';
 }
 async function passwordSubmit(f,data){
  if(registering&&data.get('password')!==data.get('repeat')){modalError(f,'Hai mật khẩu chưa trùng nhau.');return}
  const b=f.querySelector('button');b.disabled=true;
- try{const r=await fetch('/auth/'+(registering?'register':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(data))});const result=await r.json();if(!r.ok)throw Error(result.error);await loadSession()}catch(e){modalError(f,e.message)}finally{b.disabled=false}
+ try{if(pagesSite){await demoAuthenticate(data,registering);return}const r=await fetch('/auth/'+(registering?'register':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(data))});const result=await r.json();if(!r.ok)throw Error(result.error);await loadSession()}catch(e){modalError(f,e.message)}finally{b.disabled=false}
 }
 async function signOff(){
+ if(pagesSite){demoLogout();return}
  try{const r=await fetch('/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'}});if(!r.ok)throw Error();location.replace('/')}catch{say('Chưa đăng xuất được. Hãy thử lại.')}
 }

@@ -12,7 +12,7 @@ async function loadSession(){
  render();
 }
 function gate(){
- if(pagesSite)return false;
+ if(pagesSite){if(session?.account)return false;passwordScreen();return true}
  if(offlineGroups){$('#nav').innerHTML='';$('#account').style.display='none';$('#main').innerHTML=heading('TeamMatch','Tài khoản sinh viên','Đăng nhập hoặc đăng ký trên máy chủ TeamMatch.')+'<a class="btn primary" href="http://127.0.0.1:43921/">Mở TeamMatch</a>';return true}if(session?.account)return false;if(session?.passwordLogin){passwordScreen();return true}
  $('#nav').innerHTML='';$('#account').hidden=true;$('#account').style.display='none';
  const text=sessionError||(!session?'Đang kiểm tra tài khoản…':session.signedIn?'Bạn đã đăng nhập bằng ChatGPT. Đăng ký hồ sơ sinh viên để tham gia học phần.':'Đăng nhập bằng ChatGPT để mở TeamMatch. Nếu đây là lần đầu, bạn sẽ được đăng ký hồ sơ sinh viên.');
