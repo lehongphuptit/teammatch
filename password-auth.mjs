@@ -3,7 +3,7 @@ import {promisify} from 'node:util';
 const hashPassword=promisify(scrypt);
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const cookie=(req,key)=>String(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(key+'='))?.slice(key.length+1)||'';
-const setCookie=(token,age)=>'tm_session='+token+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+age;
+const setCookie=(token,age)=>'tm_session='+token+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+age+(process.env.TEAMMATCH_PUBLIC_ORIGIN?'; Secure':'');
 export function passwords(db){
  db.exec('CREATE TABLE IF NOT EXISTS credentials(actor TEXT PRIMARY KEY,salt TEXT NOT NULL,hash TEXT NOT NULL); CREATE TABLE IF NOT EXISTS login_sessions(token TEXT PRIMARY KEY,actor TEXT NOT NULL,expires INTEGER NOT NULL)');
  const failures=new Map();

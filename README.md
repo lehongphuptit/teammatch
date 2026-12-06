@@ -19,3 +19,7 @@ Mở http://127.0.0.1:43921/ trong trình duyệt và đăng ký tài khoản. M
 - `worker.mjs`, `team-operations.mjs`, `collaboration-api.mjs` xử lý học phần và hoạt động nhóm.
 - `local-server.mjs` và `password-auth.mjs` chạy máy chủ cục bộ và xác thực tài khoản.
 - `drizzle/` chứa các bước tạo cơ sở dữ liệu và danh sách nhóm khởi tạo.
+
+## Triển khai tài khoản trực tuyến
+
+Ứng dụng cần một dịch vụ Node.js hoặc Docker có HTTPS và ổ lưu trữ bền vững. Đặt `TEAMMATCH_PUBLIC_ORIGIN` thành địa chỉ HTTPS chính xác của ứng dụng và gắn volume ghi được tại `/data` khi chạy Docker. Máy chủ dùng `PORT` của nền tảng và lưu tài khoản, nhóm, phiên đăng nhập tại `TEAMMATCH_DB_PATH`. Chạy một instance cho mỗi tệp SQLite. Truy cập URL của dịch vụ để đăng ký và đăng nhập bằng mã sinh viên.
