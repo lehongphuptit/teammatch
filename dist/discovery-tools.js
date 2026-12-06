@@ -39,7 +39,7 @@ function routeGroup(){
  queueMicrotask(()=>{const g=directoryState.teams.find(x=>x.id===id);if(g)detail(id);else modal('Không tìm thấy nhóm','<p>Nhóm này đã được gỡ hoặc liên kết không còn hiệu lực.</p>')});return false;
 }
 async function copyTeam(id){
- const u=new URL('/',location.origin);u.searchParams.set('course',courses[user().course][0]);u.searchParams.set('group',id);
+ const u=new URL(pagesSite?'./':'/',location.href);u.searchParams.set('course',courses[user().course][0]);u.searchParams.set('group',id);
  try{await navigator.clipboard.writeText(u.href);say('Đã sao chép liên kết nhóm.')}catch{modal('Liên kết nhóm','<label>Đường dẫn<input class="shareURL" readonly value="'+esc(u.href)+'"></label>');$('#dialog-body input').select()}
 }
 

@@ -1,4 +1,5 @@
-const offlineGroups = location.protocol === 'file:';
+const pagesSite = document.documentElement.dataset.host === 'pages';
+const offlineGroups = location.protocol === 'file:' || pagesSite;
 const rosterKey = 'teammatch-recruiting-v1';
 let directoryState = {scope:'', teams:[], ready:false, loading:false, error:''};
 let requestNumber = 0;

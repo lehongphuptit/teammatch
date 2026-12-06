@@ -6,5 +6,5 @@ const scripts=['recruiting.js','accounts.js','group-catalog.js','team-state.js',
 const html=read(root+'index.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read(root+'style.css')+read(root+'space.css')+'</style>').replace('<script src="recruiting.js"></script><script src="app.js"></script>',()=>'<script>'+scripts+'</script>');
 fs.mkdirSync(root+'server',{recursive:true});
 fs.writeFileSync(root+'server/index.js','const SITE_HTML='+JSON.stringify(html)+';\n'+read('worker.mjs')+'\n'+read('account-api.mjs')+'\n'+read('team-operations.mjs')+'\n'+read('collaboration-api.mjs'));
-if(process.argv[2])fs.writeFileSync(process.argv[2],html.replace("const offlineGroups = location.protocol === 'file:';","const offlineGroups = true;"));
+if(process.argv[2])fs.writeFileSync(process.argv[2],html.replace("const offlineGroups = location.protocol === 'file:' || pagesSite;","const offlineGroups = true;"));
 
